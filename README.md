@@ -32,6 +32,7 @@ O servidor didático aceita apenas `GET /`, `GET /login.js` e `GET /health`; nã
 - Verificação da resposta do servidor de demonstração.
 - Fluxos do formulário em navegador com Cypress.
 - Cenários positivos e negativos usando credenciais de exemplo.
+- Validação de campos obrigatórios e formato do e-mail, com foco no primeiro campo inválido e nova tentativa no mesmo formulário.
 
 O formulário autentica dados **sintéticos**, exclusivamente para estudo de automação. Ele não representa autenticação segura em uma aplicação de produção. O workflow de GitHub Actions executa os testes do laboratório.
 

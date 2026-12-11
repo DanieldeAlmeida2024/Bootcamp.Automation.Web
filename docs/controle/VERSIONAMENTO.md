@@ -1,5 +1,11 @@
 # Controle de versões — Automação Web (Cypress)
 
+## WEB-QA 1.1.1 — validação do formulário (11/12/2026)
+
+- O formulário verifica campos obrigatórios e o formato do e-mail antes da comparação de credenciais fictícias. A mensagem indica a correção necessária e o primeiro campo inválido recebe foco.
+- Os casos WEB-E02 e WEB-E03 cobrem a validação no navegador e a nova tentativa no mesmo formulário.
+- A validação local passou com sete testes HTTP em Node.js e quatro cenários Cypress em Electron.
+
 ## WEB-QA 1.1.0 — 14/11/2026
 
 - `node_modules/` removido do índice Git na revisão atual; código de testes, package.json e lockfile preservados.

@@ -25,5 +25,7 @@ python -m unittest discover -s tests -p "test_documentacao.py" -v
 | WEB-T05 | `GET /.env` retorna HTTP 404 | `tests/servidor-demo.test.cjs` |
 | WEB-T06 | HTML contém `Cache-Control: no-store` | `tests/servidor-demo.test.cjs` |
 | WEB-E01 | Login sintético positivo e negativo no navegador | `cypress/e2e/login-local.cy.js` |
+| WEB-E02 | Campo obrigatório ausente | Mensagem de preenchimento, foco no campo e sucesso após corrigir a entrada |
+| WEB-E03 | E-mail com formato inválido | Mensagem de formato, com foco no campo de e-mail |
 
 O CI faz testes Node.js e Cypress Electron reais sobre a fixture HTTP local. Não há usuário ou sistema de autenticação produtivo; as credenciais usadas são exclusivamente de demonstração.
