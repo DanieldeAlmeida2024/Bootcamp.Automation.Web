@@ -1,5 +1,9 @@
 # Controle de versões — Automação Web (Cypress)
 
+## WEB-QA 1.1.2 — runtime das ações do CI (11/12/2026)
+
+- Checkout 7.0.1 e setup-node 7.2.0 executam em Node.js 24. O workflow instala Node.js 22 para a fixture, os testes HTTP e os quatro cenários Cypress em Electron.
+
 ## WEB-QA 1.1.1 — validação do formulário (11/12/2026)
 
 - O formulário verifica campos obrigatórios e o formato do e-mail antes da comparação de credenciais fictícias. A mensagem indica a correção necessária e o primeiro campo inválido recebe foco.
