@@ -1,5 +1,5 @@
 describe('Login didático — comportamento no navegador', () => {
-  beforeEach(() => cy.visit('http://127.0.0.1:3010'));
+  beforeEach(() => cy.visit('/'));
 
   it('aceita conta sintética', () => {
     cy.get('#email').type('aluno@example.test');

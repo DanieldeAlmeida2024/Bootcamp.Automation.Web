@@ -1,5 +1,10 @@
 # Controle de versões — Automação Web (Cypress)
 
+## WEB-QA 1.1.3 — porta configurável da fixture (20/12/2026)
+
+- O Cypress usa a URL base configurada para a fixture. O padrão local é a porta 3010, e os quatro cenários do CI usam a porta 3011.
+- Com `PORT=0`, o processo imprime a porta escolhida pelo sistema. WEB-T07 verifica esse endereço com uma requisição ao endpoint de saúde.
+
 ## WEB-QA 1.1.2 — runtime das ações do CI (11/12/2026)
 
 - Checkout 7.0.1 e setup-node 7.2.0 executam em Node.js 24. O workflow instala Node.js 22 para a fixture, os testes HTTP e os quatro cenários Cypress em Electron.
