@@ -4,6 +4,7 @@
 
 - O Cypress usa a URL base configurada para a fixture. O padrão local é a porta 3010, e os quatro cenários do CI usam a porta 3011.
 - Com `PORT=0`, o processo imprime a porta escolhida pelo sistema. WEB-T07 verifica esse endereço com uma requisição ao endpoint de saúde.
+- O [CI da main](https://github.com/DanieldeAlmeida2024/Bootcamp.Automation.Web/actions/runs/50685499606) aprovou os oito testes Node e os quatro cenários Electron na porta 3011 após o [merge](https://github.com/DanieldeAlmeida2024/Bootcamp.Automation.Web/commit/a278b94689d714b37a03e36b9c145081c91b73e1). Na revisão local, os mesmos quatro cenários passaram na porta padrão e em uma porta efêmera.
 
 ## WEB-QA 1.1.2 — runtime das ações do CI (11/12/2026)
 
