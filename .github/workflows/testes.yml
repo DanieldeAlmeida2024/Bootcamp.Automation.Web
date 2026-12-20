@@ -8,6 +8,8 @@ permissions:
 jobs:
   testes:
     runs-on: ubuntu-24.04
+    env:
+      PORT: '3011'
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.2.0
@@ -28,8 +30,8 @@ jobs:
         run: |
           node src/servidor-demo.cjs &
           for i in $(seq 1 30); do
-            if curl --silent --fail http://127.0.0.1:3010/health >/dev/null; then exit 0; fi
+            if curl --silent --fail "http://127.0.0.1:$PORT/health" >/dev/null; then exit 0; fi
             sleep 1
           done
           exit 1
-      - run: npm run test:cypress
+      - run: CYPRESS_BASE_URL="http://127.0.0.1:$PORT" npm run test:cypress

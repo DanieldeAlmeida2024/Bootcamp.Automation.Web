@@ -39,8 +39,9 @@ function criarServidor() {
   });
 }
 if (require.main === module) {
-  criarServidor().listen(Number(process.env.PORT || 3010), '127.0.0.1', () => {
-    console.log('Laboratório web em http://127.0.0.1:' + (process.env.PORT || '3010'));
+  const servidor = criarServidor();
+  servidor.listen(Number(process.env.PORT || 3010), '127.0.0.1', () => {
+    console.log('Laboratório web em http://127.0.0.1:' + servidor.address().port);
   });
 }
 module.exports = { criarServidor };

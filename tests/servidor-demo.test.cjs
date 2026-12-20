@@ -2,6 +2,9 @@ const { before, after, test } = require('node:test');
 const assert = require('node:assert/strict');
 const { criarServidor } = require('../src/servidor-demo.cjs');
 const { request } = require('node:http');
+const { spawn } = require('node:child_process');
+const { once } = require('node:events');
+const { createInterface } = require('node:readline');
 let servidor, url;
 before(async () => {
   servidor = criarServidor();
@@ -62,6 +65,24 @@ test('arquivos arbitrários não são publicados nem por GET nem por POST', asyn
 
 test('health retorna 200', async () => {
   assert.equal((await fetch(url + '/health')).status, 200);
+});
+test('CLI informa a porta atribuída pelo sistema quando PORT=0', async (t) => {
+  const processo = spawn(process.execPath, [require.resolve('../src/servidor-demo.cjs')], {
+    env: { ...process.env, PORT: '0' },
+    stdio: ['ignore', 'pipe', 'inherit'],
+  });
+  const linhas = createInterface({ input: processo.stdout });
+  t.after(() => {
+    linhas.close();
+    processo.kill();
+  });
+  const [mensagem] = await once(linhas, 'line', { signal: AbortSignal.timeout(5000) });
+  const encontrada = mensagem.match(/http:\/\/127\.0\.0\.1:([1-9]\d*)$/);
+  assert.ok(encontrada, mensagem);
+  const resposta = await fetch(`http://127.0.0.1:${encontrada[1]}/health`, {
+    signal: AbortSignal.timeout(5000),
+  });
+  assert.equal(resposta.status, 200);
 });
 test('não serve caminhos desconhecidos', async () => {
   assert.equal((await fetch(url + '/outro')).status, 404);

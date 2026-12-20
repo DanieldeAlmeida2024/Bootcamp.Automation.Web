@@ -27,5 +27,7 @@ python -m unittest discover -s tests -p "test_documentacao.py" -v
 | WEB-E01 | Login sintético positivo e negativo no navegador | `cypress/e2e/login-local.cy.js` |
 | WEB-E02 | Campo obrigatório ausente | Mensagem de preenchimento, foco no campo e sucesso após corrigir a entrada |
 | WEB-E03 | E-mail com formato inválido | Mensagem de formato, com foco no campo de e-mail |
+| WEB-E04 | Cypress segue a URL configurada | CI roda os quatro cenários na porta 3011 com `CYPRESS_BASE_URL` |
+| WEB-T07 | Fixture com `PORT=0` | O endereço impresso informa a porta atribuída e responde HTTP 200 em `/health` |
 
 O CI faz testes Node.js e Cypress Electron reais sobre a fixture HTTP local. Não há usuário ou sistema de autenticação produtivo; as credenciais usadas são exclusivamente de demonstração.
